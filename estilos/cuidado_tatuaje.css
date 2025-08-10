@@ -1,0 +1,373 @@
+/* Fuente global */
+body {
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  background-color: #000;
+  color: #fff;
+  line-height: 1.5;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  border-bottom: 1px solid #222;
+  background-color: #000;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.logo-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+
+.nav a {
+  margin-left: 20px;
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav a:hover {
+  color: #e50914;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url('https://lh3.googleusercontent.com/p/AF1QipPcqFZy5XuOkJQoGTlNbDNPzew4R_6nXgBTD3Rn=w203-h270-k-no');
+  background-size: cover;
+  background-position: center center;
+  filter: blur(8px) brightness(0.6);
+  z-index: 0;
+  transition: filter 0.3s ease;
+}
+
+/* Para pantallas pequeñas, cambia el foco del background para que la parte importante se vea */
+@media (max-width: 768px) {
+  .hero::before {
+    background-position: center top;
+    filter: blur(6px) brightness(0.5);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero::before {
+    background-position: center 40%;
+    filter: blur(5px) brightness(0.45);
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  text-align: center;
+  z-index: 2;
+  max-width: 90%;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5em;
+  text-shadow: 0 0 8px rgba(0,0,0,0.8);
+}
+
+.hero p {
+  font-size: 1.25rem;
+  font-weight: 300;
+  text-shadow: 0 0 5px rgba(0,0,0,0.7);
+}
+
+.cuidado-tatuaje {
+  background: linear-gradient(135deg, #1f1f1f, #3b0000);
+  color: #f5f5f5;
+  padding: 60px 20px;
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto 80px auto;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+}
+
+.cuidado-tatuaje h2 {
+  font-size: 3rem;
+  color: #ff1a1a;
+  margin-bottom: 15px;
+  font-weight: 800;
+  text-shadow: 0 0 15px #ff1a1a;
+}
+
+.cuidado-tatuaje p {
+  max-width: 700px;
+  margin: 0 auto 50px auto;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #2b0000ee;
+  border-radius: 20px;
+  padding: 25px 20px 30px 20px;
+  width: 250px;
+  box-shadow: 0 10px 25px rgba(255, 0, 0, 0.6);
+  color: #fff;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: default;
+  opacity: 0;
+  transform: translateY(50px);
+  animation: slideUp 0.9s forwards;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #ff3b3b;
+}
+
+.card:nth-child(1) { animation-delay: 0.15s; }
+.card:nth-child(2) { animation-delay: 0.3s; }
+.card:nth-child(3) { animation-delay: 0.45s; }
+.card:nth-child(4) { animation-delay: 0.6s; }
+.card:nth-child(5) { animation-delay: 0.75s; }
+
+.card:hover {
+  transform: scale(1.07);
+  box-shadow: 0 15px 40px #ff2a2aaa;
+  border-color: #ff1a1a;
+}
+
+.card-img {
+  width: 180px;
+  height: 140px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  object-fit: cover;
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.7);
+  transition: box-shadow 0.3s ease;
+}
+
+.card-img:hover {
+  box-shadow: 0 10px 30px #ff1a1a;
+}
+
+.card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  font-weight: 700;
+  text-shadow: 0 0 8px #ff4d4d;
+}
+
+.card p {
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #eee;
+}
+
+/* Animación al aparecer */
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cards {
+    gap: 20px;
+  }
+  .card {
+    width: 45%;
+  }
+  .card-img {
+    width: 160px;
+    height: 125px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    width: 90%;
+    margin: 0 auto;
+  }
+  .card-img {
+    width: 100%;
+    height: auto;
+  }
+}
+.cuidado-piercing {
+  background: linear-gradient(135deg, #1f1f1f, #002b3b);
+  color: #f5f5f5;
+  padding: 60px 20px;
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto 80px auto;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(0, 90, 140, 0.6);
+}
+
+.cuidado-piercing h2 {
+  font-size: 3rem;
+  color: #1ac6ff;
+  margin-bottom: 15px;
+  font-weight: 800;
+  text-shadow: 0 0 15px #1ac6ff;
+}
+
+.cuidado-piercing p {
+  max-width: 700px;
+  margin: 0 auto 50px auto;
+  font-size: 1.3rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+  color: #ccc;
+}
+
+.cuidado-piercing .cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.cuidado-piercing .card {
+  background: #003b5511;
+  border-radius: 20px;
+  padding: 25px 20px 30px 20px;
+  width: 250px;
+  box-shadow: 0 10px 25px rgba(26, 198, 255, 0.6);
+  color: #fff;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: default;
+  opacity: 0;
+  transform: translateY(50px);
+  animation: slideUp 0.9s forwards;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #17a9f9;
+}
+
+.cuidado-piercing .card:nth-child(1) { animation-delay: 0.15s; }
+.cuidado-piercing .card:nth-child(2) { animation-delay: 0.3s; }
+.cuidado-piercing .card:nth-child(3) { animation-delay: 0.45s; }
+.cuidado-piercing .card:nth-child(4) { animation-delay: 0.6s; }
+.cuidado-piercing .card:nth-child(5) { animation-delay: 0.75s; }
+
+.cuidado-piercing .card:hover {
+  transform: scale(1.07);
+  box-shadow: 0 15px 40px #1ac6ff88;
+  border-color: #12a0cc;
+}
+
+.cuidado-piercing .card-img {
+  width: 180px;
+  height: 140px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  object-fit: contain;
+  box-shadow: 0 6px 20px rgba(26, 198, 255, 0.7);
+  transition: box-shadow 0.3s ease;
+}
+
+.cuidado-piercing .card-img:hover {
+  box-shadow: 0 10px 30px #1ac6ff;
+}
+
+.cuidado-piercing .card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  font-weight: 700;
+  text-shadow: 0 0 8px #3ecaff;
+}
+
+.cuidado-piercing .card p {
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #ddd;
+}
+
+/* Animación slideUp igual a tatuajes */
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cuidado-piercing .cards {
+    gap: 20px;
+  }
+  .cuidado-piercing .card {
+    width: 45%;
+  }
+  .cuidado-piercing .card-img {
+    width: 160px;
+    height: 125px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cuidado-piercing .card {
+    width: 90%;
+    margin: 0 auto;
+  }
+  .cuidado-piercing .card-img {
+    width: 100%;
+    height: auto;
+  }
+}
